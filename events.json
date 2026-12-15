@@ -1,0 +1,38 @@
+{
+  "ahr_2021": {
+    "title": "Ahr valley flash flood, Germany",
+    "dates": "13-15 July 2021",
+    "event_start": "2021-07-13",
+    "event_end": "2021-07-15",
+    "request_lat": 50.51,
+    "request_lon": 6.88,
+    "era5_cell_lat": 50.5,
+    "era5_cell_lon": 7.0,
+    "local_tz_note": "UTC (local time = UTC+2)",
+    "reported": {
+      "duration_h": 48,
+      "value_mm": 150,
+      "qualifier": ">",
+      "text": "2-day totals above 150 mm over a large area of western Germany",
+      "source": "Ludwig et al. (2023), NHESS 23, 1287-1311, doi:10.5194/nhess-23-1287-2023"
+    }
+  },
+  "buner_2025": {
+    "title": "Buner cloudburst flash flood, Khyber Pakhtunkhwa, Pakistan",
+    "dates": "14-16 August 2025",
+    "event_start": "2025-08-14",
+    "event_end": "2025-08-16",
+    "request_lat": 34.38,
+    "request_lon": 72.60,
+    "era5_cell_lat": 34.5,
+    "era5_cell_lon": 72.5,
+    "local_tz_note": "UTC (local time = UTC+5)",
+    "reported": {
+      "duration_h": 1,
+      "value_mm": 150,
+      "qualifier": "~",
+      "text": "about 150 mm of rain in one hour reported during the 15 August cloudburst (humanitarian report, not a verified gauge record)",
+      "source": "UN OCHA / ReliefWeb rapid needs assessment, monsoon flood, August 2025"
+    }
+  }
+}
