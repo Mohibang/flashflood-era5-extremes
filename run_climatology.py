@@ -48,7 +48,7 @@ for key, ev in events.items():
         summary.append({"event": key, "duration_h": d,
                         "event_max_mm": round(ev_max[d], 1),
                         "gev_return_period_yr": round(T_ev, 0) if np.isfinite(T_ev) else "beyond fitted tail",
-                        "rank_in_annual_maxima": f"{rank} of {n}",
+                        "rank_in_annual_maxima": f"{rank} of {n}" if rank <= n else f"below all {n}",
                         # beyond ~3x the record length a GEV return period is
                         # an extrapolation, not an estimate
                         "reliable": bool(np.isfinite(T_ev) and T_ev <= 3 * n),
@@ -60,7 +60,7 @@ for key, ev in events.items():
                             "return_level_mm": round(v, 1), "p05_mm": round(lo, 1),
                             "p95_mm": round(hi, 1)})
         print(f"  {d:>2} h: event {ev_max[d]:6.1f} mm | GEV return period "
-              f"{T_ev:,.0f} yr | rank {rank}/{n}")
+              f"{T_ev:,.0f} yr | rank " + (f"{rank}/{n}" if rank <= n else f"below all {n}"))
 
     # figures use the duration at which local rainfall was reported
     d = ev["reported"]["duration_h"]
@@ -75,7 +75,7 @@ for key, ev in events.items():
                       "event_value": ev_max[d], "event_T": return_period(params, ev_max[d]),
                       "event_label": f"{ev_year} event"})
     am_panels.append({"title": f"{ev['title'].split(',')[0]}: annual maxima {years}, {ev_year} in orange", "series": am[d],
-                      "duration": d, "event_year": ev_year})
+                      "duration": d, "event_year": ev_year, "event_value": ev_max[d]})
 
 out = ROOT / "results"
 out.mkdir(exist_ok=True)

@@ -14,11 +14,18 @@ The questions:
 2. How does that compare with what was reported on the ground?
 3. How rare was each event in ERA5's own 1950–2025 climate (GEV fit to annual maxima)?
 
-## Result so far (step 1)
+## Step 1: the events in ERA5
 
 ![ERA5 hourly precipitation and running totals](figures/fig1_event_hyetographs.png)
 
-![ERA5 vs reported](figures/fig2_era5_vs_reported.png)
+*Figure 1. Hourly ERA5 precipitation (bars) and accumulated depth (line) at the
+event grid cell. Dashed: reported 48 h depth for the Ahr.*
+
+![ERA5 depth-duration maxima vs reported values](figures/fig2_era5_vs_reported.png)
+
+*Figure 2. Maximum ERA5 depth for 1–48 h windows during each event (open
+symbols), reported values (filled; the arrow marks a lower bound), and the
+Jennings (1950) world-record envelope.*
 
 Maximum ERA5 totals in each event window (moving windows over hourly data):
 
@@ -46,8 +53,41 @@ maxima of 1, 3, 6, 12, 24 and 48-h totals. It reports return levels with 90%
 bootstrap ranges, the return period of each event, and the event's rank in the
 76-year record.
 
-> **To fill after running:** paste `results/event_return_periods.csv` here
-> and add `figures/fig3_return_levels.png` and `figures/fig4_annual_maxima.png`.
+GEV return period (years) of the event maximum, and its rank among the 76
+annual maxima (1 = largest):
+
+| Duration | Ahr 2021 | | Buner 2025 | |
+|---|---|---|---|---|
+| | return period | rank | return period | rank |
+| 1 h | 25 | 6 | ~1 | 73 |
+| 3 h | 91 | 1 | ~1 | 68 |
+| 6 h | 133 | 1 | ~1 | 67 |
+| 12 h | 410* | 1 | ~1 | 72 |
+| 24 h | 307* | 1 | ~1 | 74 |
+| 48 h | 129 | 2† | ~1 | below all |
+
+\* beyond three times the record length, an extrapolation.
+† the only larger value is 2021's own annual maximum (97.4 mm), from a window
+running a few hours past the event period.
+
+![GEV return levels](figures/fig3_return_levels.png)
+
+*Figure 3. GEV return-level curves with 90% bootstrap range, ERA5 annual
+maxima (Weibull plotting positions) and the event, at the duration of the
+reported value.*
+
+![Annual maxima](figures/fig4_annual_maxima.png)
+
+*Figure 4. ERA5 annual maxima at the reported duration; the dot marks the
+event, which need not be that year's maximum.*
+
+* **Ahr:** in ERA5's own climate the event is the largest 3–48 h total in
+  76 years, with return periods of roughly 100–400 years. ERA5 captures that
+  the event was exceptional, but not how much rain fell.
+* **Buner:** ERA5 sees an ordinary day. Its 1 h maximum of 5.8 mm is smaller
+  than 72 of the 76 annual maxima, and its 48 h total is smaller than all of
+  them, including 2025's own (96.9 mm, from a different monsoon storm). At
+  this scale the cloudburst is missing from the reanalysis, not just damped.
 
 Read the return periods with care. Beyond about three times the record length
 (~230 years) a GEV return period is an extrapolation, not an estimate, and the
